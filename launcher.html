@@ -1,0 +1,206 @@
+<!-- Z3R Launcher wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Launcher</title>
+  <meta name="description" content="How to use Z3R Launcher to add a ROM, clone repos, build assets, play, edit settings, and randomize.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="https://github.com/xander-haj/lawn/releases">Launcher releases</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Launcher</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Launcher navigation">
+      <nav class="sidebar-nav">
+        <a href="#first-run">First run</a>
+        <a href="#repos">Add a repo</a>
+        <a href="#project-setup">Set up project</a>
+        <a href="#platform-buttons">Build buttons</a>
+        <a href="#play">Play and settings</a>
+        <a href="#randomizer">Randomizer</a>
+        <a href="#source-build">Build launcher</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="first-run" data-tags="launcher first run upload sfc rom release">
+        <p class="section-kicker">First run</p>
+        <h2>Open the launcher and add your ROM.</h2>
+        <ol class="plain-list">
+          <li>Install a launcher release from the <a class="inline-link" href="https://github.com/xander-haj/lawn/releases">Launcher releases</a> page.</li>
+          <li>Open <code>Z3R Launcher</code>.</li>
+          <li>Press <code>Upload SFC</code> and select your compatible, legally dumped USA <code>.sfc</code> ROM.</li>
+          <li>After the ROM is stored, <code>Upload SFC</code> changes to <code>Open SFC Folder</code> and <code>Repos</code> becomes available.</li>
+        </ol>
+        <p>
+          You can also place the ROM in a project root as <code>zelda3.sfc</code>. The launcher does not download
+          or include a ROM.
+        </p>
+        <div class="feature-grid">
+          <article>
+            <h3>Detected Builds</h3>
+            <p>The home screen lists Z3R folders found by the launcher.</p>
+          </article>
+          <article>
+            <h3>Environment</h3>
+            <p>Checks Git, Python, venv, SDL2, build tools, ROM, assets, and the executable.</p>
+          </article>
+          <article>
+            <h3>Activity</h3>
+            <p>Shows command output and setup messages from launcher actions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="repos" data-tags="repos clone scan paths clone z3r custom fork">
+        <p class="section-kicker">Repos</p>
+        <h2>Add or clone a Z3R repo.</h2>
+        <ol class="plain-list">
+          <li>Press <code>Repos</code>.</li>
+          <li>Use <code>Scan Paths</code> to add a folder that already contains one or more Z3R folders.</li>
+          <li>Use <code>Clone</code>, choose a <code>Clone destination</code>, then press <code>Clone Z3R</code> for the default repo.</li>
+          <li>To clone a fork, paste its GitHub URL and press <code>Clone Custom</code>.</li>
+          <li>Close the dialog and press the refresh button if the new project does not appear right away.</li>
+        </ol>
+        <p>
+          If the home screen says <code>No Z3R folders found</code>, add a scan path that contains a Z3R folder
+          or clone one from the <code>Repos</code> dialog.
+        </p>
+      </section>
+
+      <section class="doc-section" id="project-setup" data-tags="environment setup path checks venv dependencies assets manual install">
+        <p class="section-kicker">Project setup</p>
+        <h2>Use Environment for the selected project.</h2>
+        <ol class="plain-list">
+          <li>On the home screen, choose a project under <code>Detected Builds</code>.</li>
+          <li>Press <code>Environment</code>.</li>
+          <li>Press <code>Run Checks</code>.</li>
+          <li>Use <code>Manual install</code> beside any missing dependency that the launcher cannot install for you.</li>
+          <li>Follow <code>Setup Path</code>: <code>Create venv</code>, <code>Install dependencies</code>, then the correct build button for your platform.</li>
+        </ol>
+        <p>
+          <code>Build assets</code> extracts from <code>zelda3.sfc</code>, creates <code>zelda3_assets.dat</code>,
+          and builds the executable. Required checks must pass before the build buttons can finish successfully.
+          If a project card shows <code>Patch Makefile</code> or <code>Patch SLN</code>, run that patch before
+          building that project.
+        </p>
+      </section>
+
+      <section class="doc-section" id="platform-buttons" data-tags="platform build buttons linux macos windows tcc visual studio sdl2">
+        <p class="section-kicker">Build buttons</p>
+        <h2>Pick the button that matches your platform.</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Before building</th>
+                <th>Launcher button</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Linux</td>
+                <td>Install Make, a C/C++ toolchain, Python venv support, and SDL2 development files.</td>
+                <td><code>Build assets</code></td>
+              </tr>
+              <tr>
+                <td>macOS</td>
+                <td>Install Xcode Command Line Tools and SDL2 development files.</td>
+                <td><code>Build assets</code></td>
+              </tr>
+              <tr>
+                <td>Windows with Visual Studio</td>
+                <td>Install Visual Studio Build Tools with <code>Desktop development with C++</code>.</td>
+                <td><code>Build assets Visual Studio</code></td>
+              </tr>
+              <tr>
+                <td>Windows with TCC</td>
+                <td>Use the TCC route when you want the lightweight compiler path.</td>
+                <td><code>Build assets TCC</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Windows launcher releases bundle portable Git, Python, TCC, and SDL2. MSBuild is still required for
+          the Visual Studio route.
+        </p>
+      </section>
+
+      <section class="doc-section" id="play" data-tags="play controls features sprites shaders msu settings ini">
+        <p class="section-kicker">Play and settings</p>
+        <h2>Return home when setup is done.</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Play</h3>
+            <p><code>Play</code> is enabled when the selected project has assets and a built executable.</p>
+          </article>
+          <article>
+            <h3>Controls</h3>
+            <p>Use <code>Controls</code> to edit keyboard and gamepad bindings written to <code>zelda3.ini</code>.</p>
+          </article>
+          <article>
+            <h3>Features</h3>
+            <p>Use <code>Features</code> for INI toggles, MSU, Link sprites, shaders, and related asset pickers.</p>
+          </article>
+        </div>
+        <p>
+          Sprite and shader setup is handled from <code>Features</code>. Use <code>Clone sprites</code> or
+          <code>Clone shaders</code>, choose an item, then press <code>Use sprite</code> or <code>Use shader</code>.
+          See <a class="inline-link" href="sprites.html">Link sprites</a> for manual sprite setup.
+        </p>
+      </section>
+
+      <section class="doc-section" id="randomizer" data-tags="launcher randomizer seed exclusions yaml randomized assets">
+        <p class="section-kicker">Randomizer</p>
+        <h2>Use the Randomizer screen after project setup.</h2>
+        <ol class="plain-list">
+          <li>Press <code>Randomizer</code> on a detected project.</li>
+          <li>Press <code>Extract assets</code> to create editable YAML/config files and the vanilla masterlist.</li>
+          <li>Set <code>Seed</code>, exclusions, <code>Include small keys</code>, <code>Include big chests</code>, and <code>No spoiler log</code> as needed.</li>
+          <li>Use <code>Preview randomization</code> to inspect a result without writing YAML/config changes.</li>
+          <li>Use <code>Randomize YAML/configs</code>, then <code>Build randomized assets</code>.</li>
+        </ol>
+        <p>
+          Use <code>Restore vanilla YAML</code> before rerolling if you want to return to the saved vanilla masterlist.
+        </p>
+      </section>
+
+      <section class="doc-section" id="source-build" data-tags="rust cargo tauri build source windows toolkit">
+        <p class="section-kicker">Build launcher</p>
+        <h2>Only build the launcher from source if you are developing it.</h2>
+        <p>Shared requirements are Git, Rust with Cargo, Rust <code>1.77.2</code> or newer, and Tauri CLI 2.</p>
+        <pre><code>cargo install tauri-cli --version "^2"
+cd launcher
+cargo tauri build</code></pre>
+        <p>Build output is written under <code>launcher/src-tauri/target/release/bundle/</code>.</p>
+        <h3>Windows release toolkit</h3>
+        <p>
+          The Windows setup exe bundles portable Git, Python, TCC, and SDL2 from
+          <code>launcher/src-tauri/bundled-tools/windows/</code>. MSBuild is still required for
+          <code>Build assets Visual Studio</code>.
+        </p>
+        <pre><code>powershell.exe -ExecutionPolicy Bypass -File ./scripts/prepare-windows-toolkit.ps1
+powershell.exe -ExecutionPolicy Bypass -File ./scripts/verify-windows-toolkit.ps1
+cargo tauri build</code></pre>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

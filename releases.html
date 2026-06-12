@@ -1,0 +1,96 @@
+<!-- Z3R release builds wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Release Builds</title>
+  <meta name="description" content="Z3R release build packages and asset locations.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="https://github.com/xander-haj/Z3R/releases">Releases</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Release Builds</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Release navigation">
+      <nav class="sidebar-nav">
+        <a href="#packages">Packages</a>
+        <a href="#assets">Assets</a>
+        <a href="source.html">Build from source</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="packages">
+        <p class="section-kicker">Release builds</p>
+        <h2>Packages.</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Asset</th><th>Platform</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Z3R-windows-x64.zip</code></td>
+                <td>Windows</td>
+                <td>
+                  <code>zelda3.exe</code>, <code>SDL2.dll</code>, <code>zelda3.ini</code>,
+                  README, license.
+                </td>
+              </tr>
+              <tr>
+                <td><code>Z3R-linux-x64.tar.gz</code></td>
+                <td>Linux</td>
+                <td>Native Linux executable, <code>zelda3.ini</code>, README, license.</td>
+              </tr>
+              <tr>
+                <td><code>Z3R-linux-x64.AppImage</code></td>
+                <td>Linux</td>
+                <td>Uses <code>~/.local/share/Z3R/zelda3_assets.dat</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Z3R-macos-intel.tar.gz</code></td>
+                <td>macOS Intel</td>
+                <td>Native macOS archive.</td>
+              </tr>
+              <tr>
+                <td><code>Z3R-macos-apple-silicon.tar.gz</code></td>
+                <td>macOS Apple Silicon</td>
+                <td>Native macOS arm64 archive.</td>
+              </tr>
+              <tr>
+                <td><code>Z3R-linux.flatpak</code></td>
+                <td>Linux Flatpak</td>
+                <td>Installs the app sandbox. Add <code>zelda3_assets.dat</code> after install.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="doc-section warning-band" id="assets">
+        <p class="section-kicker">Assets</p>
+        <h2>Release packages do not include ROM data.</h2>
+        <p>
+          Generate <code>zelda3_assets.dat</code> from your own compatible USA ROM.
+          Source builds and tarballs normally use the project root. AppImage and Flatpak use
+          package-specific data folders.
+        </p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

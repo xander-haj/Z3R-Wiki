@@ -1,0 +1,104 @@
+<!-- Z3R configuration wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Configuration</title>
+  <meta name="description" content="Z3R INI configuration guide.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Configuration</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Configuration navigation">
+      <nav class="sidebar-nav">
+        <a href="#user-ini">User INI</a>
+        <a href="#graphics">Graphics</a>
+        <a href="sprites.html">Link sprites</a>
+        <a href="#sound">Sound</a>
+        <a href="#controls">Controls</a>
+        <a href="#features">Features</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="user-ini">
+        <p class="section-kicker">INI files</p>
+        <h2>Use <code>zelda3.user.ini</code> for personal settings.</h2>
+        <pre><code>!include zelda3.ini
+
+[Graphics]
+WindowScale = 4
+Fullscreen = 0
+
+[General]
+ExtendedAspectRatio = 16:9
+FillExtendedAspectRatioBorders = 1
+
+[Features]
+ItemSwitchLR = 1
+NewSettingsMenu = 1</code></pre>
+      </section>
+      <section class="doc-section" id="graphics">
+        <p class="section-kicker">Graphics</p>
+        <h2>Common graphics settings.</h2>
+        <ul class="plain-list">
+          <li><code>WindowSize</code>, <code>Fullscreen</code>, and <code>WindowScale</code> control display size.</li>
+          <li>
+            <code>ExtendedAspectRatio</code> supports <code>4:3</code>, <code>16:9</code>,
+            <code>16:10</code>, and <code>18:9</code>.
+          </li>
+          <li>
+            <code>OutputMethod</code> can use <code>SDL</code>, <code>SDL-Software</code>,
+            <code>OpenGL</code>, or <code>OpenGL ES</code>.
+          </li>
+          <li><code>Shader</code> requires <code>OpenGL</code>.</li>
+          <li><code>LinkGraphics</code> loads a <code>.zspr</code> Link sprite file.</li>
+        </ul>
+        <p><a class="inline-link" href="sprites.html">Change Link's sprite</a></p>
+      </section>
+      <section class="doc-section" id="sound">
+        <p class="section-kicker">Sound</p>
+        <h2>Common sound settings.</h2>
+        <ul class="plain-list">
+          <li><code>EnableAudio</code> toggles audio.</li>
+          <li><code>AudioFreq</code> is usually <code>44100</code> or <code>48000</code>.</li>
+          <li><code>AudioSamples</code> can be raised if audio crackles.</li>
+          <li><code>EnableMSU</code>, <code>MSUPath</code>, and <code>MSUVolume</code> control MSU packs.</li>
+        </ul>
+      </section>
+      <section class="doc-section" id="controls">
+        <p class="section-kicker">Controls</p>
+        <h2>Keyboard and gamepad maps.</h2>
+        <p><code>KeyMap</code> uses SDL key names. <code>GamepadMap</code> uses button names.</p>
+        <pre><code>Up, Down, Left, Right, Select, Start, A, B, X, Y, L, R</code></pre>
+      </section>
+      <section class="doc-section" id="features">
+        <p class="section-kicker">Features</p>
+        <h2>Feature toggles.</h2>
+        <ul class="plain-list">
+          <li><code>ItemSwitchLR</code> enables item switching on L/R.</li>
+          <li><code>NewSettingsMenu</code> enables the in-game settings menu.</li>
+          <li><code>RearrangeHUD</code> moves HUD elements for widescreen.</li>
+          <li><code>MiscBugFixes</code> and <code>GameChangingBugFixes</code> enable fix sets.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

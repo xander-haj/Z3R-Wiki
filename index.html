@@ -1,0 +1,72 @@
+<!-- Z3R GitHub Pages wiki. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki</title>
+  <meta name="description" content="Z3R setup, build, release, Flatpak, and randomizer wiki.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html" aria-label="Z3R Wiki home">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://github.com/xander-haj/Z3R/releases">Releases</a>
+        <a href="https://github.com/xander-haj/Z3R">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="top">
+      <h1>Start Here</h1>
+    </section>
+  </header>
+
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Wiki navigation">
+      <nav class="sidebar-nav">
+        <a href="releases.html">Release builds</a>
+        <a href="source.html">Build from source</a>
+        <a href="launcher.html">Launcher</a>
+        <a href="randomizer.html">Randomizer</a>
+        <a href="sprites.html">Link sprites</a>
+        <a href="configuration.html">Configuration</a>
+        <a href="flatpak.html">Flatpak</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+    </aside>
+
+    <div class="content-stack">
+      <section class="doc-section" id="start-here">
+        <p class="section-kicker">Start here</p>
+        <h2>Overview</h2>
+        <p>
+          Z3R needs a compatible, legally dumped USA ROM to generate
+          <code>zelda3_assets.dat</code>.
+        </p>
+        <ul class="plain-list">
+          <li><strong>Release users:</strong> install the package for your platform, then add your generated assets.</li>
+          <li><strong>Launcher users:</strong> upload your ROM, add or clone a repo, run Environment setup, then Play.</li>
+          <li><strong>Source builds:</strong> clone the repo, install dependencies, place <code>zelda3.sfc</code> in the project root, generate assets, then build.</li>
+        </ul>
+        <p>Use the side menu for the full instructions.</p>
+      </section>
+
+      <section class="doc-section warning-band" id="legal">
+        <p class="section-kicker">Important rule</p>
+        <h2>Bring your own legally dumped USA ROM.</h2>
+        <p>
+          Do not redistribute ROMs, <code>zelda3_assets.dat</code>, save files, MSU packs,
+          extracted ROM data, Nintendo artwork, or Nintendo logos.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

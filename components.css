@@ -1,0 +1,219 @@
+/*
+  Z3R wiki content components.
+*/
+.content-stack {
+  display: grid;
+  gap: 26px;
+}
+
+.doc-section {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid rgba(169, 128, 52, 0.52);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(35, 44, 51, 0.97), rgba(25, 31, 36, 0.97)),
+    var(--surface);
+  box-shadow: var(--shadow), var(--inset);
+}
+
+.doc-section::before {
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  content: "";
+  border: 1px solid rgba(169, 128, 52, 0.24);
+  border-radius: 6px;
+}
+
+.doc-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.doc-section h2 {
+  max-width: 860px;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.doc-section h3 {
+  margin: 22px 0 8px;
+  color: #c2c8c0;
+  font-size: 1.08rem;
+}
+
+.split-grid,
+.feature-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-grid article {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid rgba(169, 128, 52, 0.42);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(39, 48, 55, 0.98), rgba(28, 35, 41, 0.96)),
+    var(--surface-2);
+  box-shadow: var(--inset), 0 12px 26px rgba(35, 34, 38, 0.13);
+}
+
+.feature-grid article h3 {
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+.feature-grid article p {
+  color: var(--muted);
+}
+
+.warning-band {
+  border-color: rgba(184, 72, 77, 0.42);
+  background:
+    linear-gradient(180deg, rgba(62, 35, 39, 0.97), rgba(39, 26, 30, 0.96)),
+    #24171a;
+}
+
+.split-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plain-list,
+.check-list {
+  padding-left: 20px;
+}
+
+.plain-list li,
+.check-list li {
+  margin: 8px 0;
+}
+
+.check-list li::marker {
+  color: var(--gold-2);
+}
+
+.inline-link {
+  color: #f0d28a;
+  font-weight: 900;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.instruction-image,
+.card-image {
+  display: block;
+  border: 1px solid rgba(169, 128, 52, 0.46);
+  border-radius: 8px;
+  box-shadow: 0 16px 34px rgba(35, 34, 38, 0.14);
+}
+
+.instruction-image {
+  max-width: 100%;
+  margin: 18px 0;
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: 12px;
+  object-fit: cover;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(169, 128, 52, 0.42);
+  border-radius: 8px;
+  background: rgba(16, 19, 22, 0.52);
+  box-shadow: var(--inset);
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tab-button,
+.copy-button {
+  border: 1px solid rgba(169, 128, 52, 0.5);
+  background: var(--forest-800);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tab-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.tab-button.is-active {
+  background: var(--gold);
+  color: var(--forest-950);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+.copy-button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  min-height: 30px;
+  padding: 5px 10px;
+  background: var(--gold);
+  font-size: 0.75rem;
+}
+
+.copy-button:hover,
+.copy-button:focus {
+  background: #f1d078;
+  color: #101316;
+}
+
+.faq-list details {
+  border-top: 1px solid rgba(169, 128, 52, 0.35);
+  padding: 14px 0;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+@media (max-width: 920px) {
+  .split-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-section {
+    padding: 26px 20px;
+  }
+
+  .doc-section h2 {
+    font-size: 1.85rem;
+  }
+
+}

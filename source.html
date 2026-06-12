@@ -1,0 +1,268 @@
+<!-- Z3R source build wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Build From Source</title>
+  <meta name="description" content="Z3R source build instructions.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Build From Source</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Source build navigation">
+      <nav class="sidebar-nav">
+        <a href="#getting-started">Getting started</a>
+        <a href="#windows-build-programs">Windows tools</a>
+        <a href="#clone-extract">Clone and extract</a>
+        <a href="#languages">Multi-language</a>
+        <a href="#mac-linux">Mac/Linux</a>
+        <a href="#msys2">MSYS2</a>
+        <a href="#visual-studio">Visual Studio</a>
+        <a href="#tcc">TCC</a>
+        <a href="#update">Update</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="getting-started">
+        <p class="section-kicker">Getting started</p>
+        <h2>Dependencies.</h2>
+        <ul class="plain-list">
+          <li>
+            Clean USA ALTTP ROM at the project root as <code>zelda3.sfc</code>
+            or <code>zelda3.smc</code>. Examples below use <code>zelda3.sfc</code>.
+            USA SHA256:
+            <code>66871d66be19ad2c34c927d6b14cd8eb6fc3181965b6e517cb361f7316009cfb</code>
+          </li>
+          <li>
+            <a class="inline-link" href="https://git-scm.com/downloads">Git</a>
+            for cloning and updating.
+          </li>
+          <li>
+            <a class="inline-link" href="https://www.python.org/downloads/">Python</a>
+            3 with a project virtual environment using <code>requirements.txt</code>.
+          </li>
+          <li>SDL2 development files on Linux/macOS. Windows Visual Studio builds use NuGet.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Platform</th><th>Setup</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Ubuntu/Debian</td>
+                <td><code>sudo apt-get install git python3 python3-venv build-essential libsdl2-dev</code></td>
+              </tr>
+              <tr>
+                <td>macOS</td>
+                <td><code>xcode-select --install</code>, then <code>brew install git python sdl2</code></td>
+              </tr>
+              <tr>
+                <td>Other Linux</td>
+                <td><code>git</code>, <code>python3</code>, <code>python3-venv</code>, build tools, SDL2 dev files</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Python on Windows</h3>
+        <p>On Windows, check <code>Add python.exe to PATH</code> in the Python installer.</p>
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/193376081-6fced264-619f-4b32-9e5e-239e0fae9fb5.png"
+          alt="Python installer PATH checkbox"
+        >
+        <p>
+          If you cannot find your Windows Python folder, press <code>Win + R</code>,
+          enter <code>%AppData%</code>, then go back from <code>Roaming</code>
+          to <code>Local</code>.
+        </p>
+      </section>
+
+      <section class="doc-section" id="windows-build-programs">
+        <p class="section-kicker">Windows</p>
+        <h2>Build programs.</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Visual Studio</h3>
+            <p>
+              Install the <code>Desktop development with C++</code> workload.
+              Visual Studio restores the native SDL2 NuGet packages.
+            </p>
+            <p>
+              <a class="inline-link" href="https://visualstudio.microsoft.com/downloads/">
+                Visual Studio downloads
+              </a>
+            </p>
+            <img
+              class="card-image"
+              src="https://user-images.githubusercontent.com/114783946/193378766-7f18eda9-5938-4711-a57c-9bdabde9e69d.png"
+              alt="Visual Studio C++ workload"
+            >
+          </article>
+          <article>
+            <h3>TCC</h3>
+            <p>
+              TCC is lightweight, but builds without optimizations.
+              The helper expects <code>third_party\SDL2-2.26.3</code>.
+            </p>
+            <p>
+              <a class="inline-link" href="https://github.com/FitzRoyX/tinycc/releases/tag/tcc_20251005">
+                TCC releases
+              </a>
+            </p>
+            <img
+              class="card-image"
+              src="https://user-images.githubusercontent.com/114783946/193379442-534f9539-b43c-4c80-ab46-5a758b7110a1.png"
+              alt="TCC release page"
+            >
+          </article>
+          <article>
+            <h3>MSYS2</h3>
+            <p>Install the MSYS2 build tools and SDL2 packages, then use <code>make</code>.</p>
+            <p>
+              <a class="inline-link" href="https://www.msys2.org/">MSYS2 install</a>
+            </p>
+            <img
+              class="card-image"
+              src="https://user-images.githubusercontent.com/114783946/193379404-b1a4f2f8-00d5-4db7-a5d9-8d64121942cc.png"
+              alt="MSYS2 site"
+            >
+          </article>
+        </div>
+        <h3>MSYS2 setup</h3>
+        <p>Launch MSYS2 MINGW64 and confirm SDL2 before building.</p>
+        <pre><code>sdl2-config --version
+sdl2-config --cflags
+sdl2-config --libs</code></pre>
+        <p>Expected SDL2 compiler flags:</p>
+        <pre><code>-IC:/msys64/mingw64/include/SDL2 -Dmain=SDL_main</code></pre>
+        <p>Expected SDL2 linker flags:</p>
+        <pre><code>-LC:/msys64/mingw64/lib -lmingw32 -mwindows -lSDL2main -lSDL2</code></pre>
+      </section>
+
+      <section class="doc-section" id="clone-extract">
+        <p class="section-kicker">Clone and extract</p>
+        <h2>Clone, prepare Python, and extract assets.</h2>
+        <p>Open Git Bash, PowerShell, or MSYS2 MINGW64.</p>
+        <pre><code>git clone --recursive https://github.com/xander-haj/Z3R
+cd Z3R</code></pre>
+        <p>If the repo was cloned without submodules, initialize them before building.</p>
+        <pre><code>git submodule update --init --recursive</code></pre>
+        <h3>Create the Python environment</h3>
+        <p>macOS and Linux:</p>
+        <pre><code>python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt</code></pre>
+        <p>Windows PowerShell:</p>
+        <pre><code>py -3 -m venv venv
+.\venv\Scripts\python -m pip install -r requirements.txt</code></pre>
+        <p>Windows Git Bash or MSYS2 Bash:</p>
+        <pre><code>python -m venv venv
+./venv/Scripts/python -m pip install -r requirements.txt</code></pre>
+        <p>Put <code>zelda3.sfc</code> or <code>zelda3.smc</code> in the project root.</p>
+        <p>macOS and Linux:</p>
+        <pre><code>venv/bin/python assets/restool.py --extract-from-rom</code></pre>
+        <p>Windows PowerShell:</p>
+        <pre><code>.\venv\Scripts\python assets\restool.py --extract-from-rom</code></pre>
+        <p>Windows Git Bash or MSYS2 Bash:</p>
+        <pre><code>./venv/Scripts/python assets/restool.py --extract-from-rom</code></pre>
+        <p>When extraction finishes, confirm <code>zelda3_assets.dat</code> exists in the project root.</p>
+      </section>
+
+      <section class="doc-section" id="languages">
+        <p class="section-kicker">Multi-language</p>
+        <h2>Build extra dialogue assets.</h2>
+        <p>You need the regular North American ROM and the ROM for the language you want to use.</p>
+        <p>For German, rename the German ROM to <code>German.sfc</code> and put it in the project root.</p>
+        <pre><code>python assets/restool.py --extract-dialogue -r German.sfc
+python assets/restool.py --languages=de</code></pre>
+        <p>This creates <code>dialogue_de.txt</code> and <code>font_de.png</code>.</p>
+        <p>Select the language in <code>zelda3.user.ini</code>.</p>
+        <pre><code>!include zelda3.ini
+
+[General]
+Language = de</code></pre>
+        <h3>Supported language codes</h3>
+        <ul class="plain-list">
+          <li>German: <code>de</code></li>
+          <li>French: <code>fr</code></li>
+          <li>French-Canadian: <code>fr-c</code></li>
+          <li>English: <code>en</code></li>
+          <li>Spanish: <code>es</code></li>
+          <li>Polish: <code>pl</code></li>
+          <li>Portuguese: <code>pt</code></li>
+          <li>Redux: <code>redux</code></li>
+          <li>Dutch: <code>nl</code></li>
+          <li>Swedish: <code>sv</code></li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="mac-linux">
+        <p class="section-kicker">Mac/Linux</p>
+        <h2>Build from the project root.</h2>
+        <pre><code>make -j$(nproc)
+make clean && make -j$(nproc)</code></pre>
+      </section>
+
+      <section class="doc-section" id="msys2">
+        <p class="section-kicker">Windows</p>
+        <h2>MSYS2 build.</h2>
+        <pre><code>make</code></pre>
+      </section>
+
+      <section class="doc-section" id="visual-studio">
+        <p class="section-kicker">Windows</p>
+        <h2>Visual Studio build.</h2>
+        <ol class="plain-list">
+          <li>Open <code>Zelda3.sln</code>.</li>
+          <li>Let Visual Studio restore NuGet packages from <code>packages.config</code>.</li>
+          <li>Select <code>Release</code> and <code>x64</code>.</li>
+          <li>In Solution Explorer, right-click <code>zelda3</code>.</li>
+          <li>Click <code>Build</code>.</li>
+        </ol>
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/193392902-68a310e4-004f-4039-b31a-4f85095c9983.png"
+          alt="Visual Studio Release build screenshot"
+        >
+        <p>The built executable is inside <code>bin\x64-Release</code>.</p>
+      </section>
+
+      <section class="doc-section" id="tcc">
+        <p class="section-kicker">Windows</p>
+        <h2>TCC build.</h2>
+        <ol class="plain-list">
+          <li>Create <code>third_party</code>.</li>
+          <li>Place <code>tcc.exe</code> at <code>third_party\tcc\tcc.exe</code>.</li>
+          <li>Place <code>SDL2.dll</code> at <code>third_party\SDL2-2.26.3\lib\x64\SDL2.dll</code>.</li>
+          <li>Double click the <code>run_with_tcc.bat</code> file.</li>
+        </ol>
+        <p>The batch file performs basic error checks and starts the game.</p>
+      </section>
+
+      <section class="doc-section" id="update">
+        <p class="section-kicker">Update</p>
+        <h2>Update an existing folder.</h2>
+        <pre><code>cd Z3R
+git pull</code></pre>
+        <p>Rebuild after updating. Regenerate assets if asset scripts or extracted data changed.</p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

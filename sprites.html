@@ -1,0 +1,163 @@
+<!-- Z3R Link sprite wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Change Link's Sprite</title>
+  <meta name="description" content="Change Link's sprite with ZSPR files or custom PNG edits.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="configuration.html">Configuration</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Change Link's Sprite</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Link sprite navigation">
+      <nav class="sidebar-nav">
+        <a href="#zspr">Use ZSPR files</a>
+        <a href="#ini">Set LinkGraphics</a>
+        <a href="#custom">Custom edits</a>
+        <a href="#png">Edit PNG assets</a>
+        <a href="#zspr-custom">Make a ZSPR</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="zspr">
+        <p class="section-kicker">ZSPR files</p>
+        <h2>Download the sprite repository.</h2>
+        <p>From the project root:</p>
+        <pre><code>git clone https://github.com/snesrev/sprites-gfx.git</code></pre>
+        <p>
+          The folder should be at <code>sprites-gfx</code> inside the Z3R project root.
+          Browse available sprites here:
+          <a class="inline-link" href="https://snesrev.github.io/sprites-gfx/snes/zelda3/link/">
+            sprites-gfx Link sprites
+          </a>.
+        </p>
+      </section>
+
+      <section class="doc-section" id="ini">
+        <p class="section-kicker">INI setting</p>
+        <h2>Set <code>LinkGraphics</code>.</h2>
+        <p>
+          Use <code>zelda3.user.ini</code> for local settings. Editing
+          <code>zelda3.ini</code> also works, but user INI changes stay separate.
+        </p>
+        <pre><code>!include zelda3.ini
+
+[Graphics]
+LinkGraphics = sprites-gfx/snes/zelda3/link/sheets/minishcaplink.3.zspr</code></pre>
+        <p>
+          Click a sprite on the sprite website to get the correct file name,
+          then replace the example path. Restart the game after changing the INI.
+          ZSPR changes do not require rebuilding <code>zelda3_assets.dat</code>.
+        </p>
+      </section>
+
+      <section class="doc-section" id="custom">
+        <p class="section-kicker">Custom sprites</p>
+        <h2>Choose a custom edit route.</h2>
+        <div class="split-grid">
+          <article>
+            <h3>Edit project PNG assets</h3>
+            <p>
+              Best for changing Link art and palettes inside
+              <code>zelda3_assets.dat</code>. This uses <code>assets/linksprite.png</code>
+              and <code>assets/sprite_sheets.py</code>.
+            </p>
+          </article>
+          <article>
+            <h3>Make a ZSPR file</h3>
+            <p>
+              Faster if you already use sprite editing tools. ZSPR files can be
+              swapped by changing <code>LinkGraphics</code>, but Bunny Link may break.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="doc-section" id="png">
+        <p class="section-kicker">Option 1</p>
+        <h2>Edit <code>assets/linksprite.png</code>.</h2>
+        <ol class="plain-list">
+          <li>Open <code>assets/linksprite.png</code> in an image editor that preserves indexed colors.</li>
+          <li>Keep the existing indexed-color areas consistent for hair, tunic, skin, and equipment.</li>
+          <li>For palette changes, open <code>assets/sprite_sheets.py</code>.</li>
+          <li>Set <code>override_armor_palette</code> by uncommenting the provided palette block.</li>
+          <li>Save your changes.</li>
+        </ol>
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/216204977-1387fd58-d1da-4d26-ac4b-0290a1047fe0.png"
+          alt="sprite_sheets.py palette override section"
+        >
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/216205153-0b2eeaaa-f35e-4b8d-8dd1-f87801a44f56.png"
+          alt="available Link palette colors"
+        >
+        <p>
+          The full palette reference is here:
+          <a class="inline-link" href="https://github.com/snesrev/jpdasm/blob/master/resources/palettes.png">
+            palettes.png
+          </a>.
+        </p>
+        <p>Rebuild the asset file from the edited assets:</p>
+        <pre><code>python assets/restool.py</code></pre>
+        <p>
+          Do not run <code>python assets/restool.py --extract-from-rom</code> after editing
+          PNG assets. Extraction refreshes files from the ROM and can overwrite edits.
+        </p>
+      </section>
+
+      <section class="doc-section" id="zspr-custom">
+        <p class="section-kicker">Option 2</p>
+        <h2>Make a custom ZSPR file.</h2>
+        <p>
+          Download
+          <a class="inline-link" href="https://github.com/sosuke3/ZSpriteTools/releases/tag/1.0.76">
+            ZSpriteTools
+          </a>.
+        </p>
+        <ol class="plain-list">
+          <li>Open ZSpriteTool.</li>
+          <li>Use <code>File &gt; Import &gt; Sprite From ROM</code>.</li>
+          <li>Use <code>File &gt; Export &gt; PNG</code>.</li>
+          <li>Edit the PNG.</li>
+          <li>Open ZSpriteTool again.</li>
+          <li>Use <code>File &gt; Import &gt; PNG</code>.</li>
+          <li>Use <code>File &gt; Save As</code> and save a <code>.zspr</code> file.</li>
+        </ol>
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/193400678-65bfe6be-2a16-48ff-bc30-d3ec192ca1d0.png"
+          alt="ZSpriteTool import screen"
+        >
+        <img
+          class="instruction-image"
+          src="https://user-images.githubusercontent.com/114783946/193434170-bd512f45-f22b-47aa-a17c-5f081fee3d90.jpg"
+          alt="Link color palette"
+        >
+        <p>
+          Place the saved <code>.zspr</code> somewhere under the project root and point
+          <code>LinkGraphics</code> at that file.
+        </p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

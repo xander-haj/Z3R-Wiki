@@ -1,0 +1,78 @@
+<!-- Z3R randomizer wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Randomizer</title>
+  <meta name="description" content="Z3R randomizer workflow and current scope.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="source.html">Build from source</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Randomizer</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Randomizer navigation">
+      <nav class="sidebar-nav">
+        <a href="#scope">Scope</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#options">Options</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="scope">
+        <p class="section-kicker">Scope</p>
+        <h2>Current randomizer scope.</h2>
+        <p>
+          The current randomizer shuffles dungeon chest item values in extracted YAML.
+          It does not shuffle overworld checks, pots, NPC rewards, shops, boss prizes,
+          entrances, exits, holes, sprites, or room layouts.
+        </p>
+      </section>
+      <section class="doc-section" id="workflow">
+        <p class="section-kicker">Workflow</p>
+        <h2>Safe-mode workflow.</h2>
+        <p>
+          Place <code>zelda3.sfc</code> or <code>zelda3.smc</code> in the project root,
+          then run these commands there.
+        </p>
+        <pre><code>python assets/restool.py --extract-from-rom --no-build
+python assets/restool-randomize.py --generate-masterlist
+python assets/restool-randomize.py --seed my-first-seed --mode safe
+python assets/restool.py</code></pre>
+      </section>
+      <section class="doc-section" id="options">
+        <p class="section-kicker">Options</p>
+        <h2>Useful commands.</h2>
+        <pre><code>python assets/restool-randomize.py --seed 12345 --dry-run
+python assets/restool-randomize.py --seed 12345 --exclude-room 260
+python assets/restool-randomize.py --seed 12345 --exclude-item 0x32
+python assets/restool-randomize.py --restore-vanilla</code></pre>
+        <ul class="plain-list">
+          <li>The same seed produces the same shuffle.</li>
+          <li>Omitting <code>--seed</code> generates and prints a random seed.</li>
+          <li>Spoiler logs are written to <code>assets/randomizer-spoilers/&lt;seed&gt;.md</code>.</li>
+          <li>
+            Use <code>--include-small-keys</code> or <code>--include-big-chests</code>
+            to opt into rougher shuffles.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!-- Z3R Flatpak wiki page. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z3R Wiki - Flatpak</title>
+  <meta name="description" content="Flatpak install guide for Z3R.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span>Z3R Wiki</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html">Guide home</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </div>
+    </nav>
+    <section class="hero" id="top">
+      <h1>Flatpak</h1>
+    </section>
+  </header>
+  <main class="wiki-shell" id="content">
+    <aside class="sidebar" aria-label="Flatpak navigation">
+      <nav class="sidebar-nav">
+        <a href="#install-flatpak">Install Flatpak</a>
+        <a href="#install-local">Install local Flatpak</a>
+        <a href="#add-dat">Add .dat file</a>
+        <a href="#uninstall">Uninstall</a>
+      </nav>
+    </aside>
+    <div class="content-stack">
+      <section class="doc-section" id="install-flatpak">
+        <p class="section-kicker">1</p>
+        <h2>Install Flatpak.</h2>
+        <pre><code>sudo apt update
+sudo apt install flatpak</code></pre>
+        <p>Add Flathub so Ubuntu can fetch required runtimes if your bundle does not include them:</p>
+        <pre><code>flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo</code></pre>
+        <p>Restart after this if Flatpak was not already installed:</p>
+        <pre><code>sudo reboot</code></pre>
+      </section>
+
+      <section class="doc-section" id="install-local">
+        <p class="section-kicker">2</p>
+        <h2>Install the local Flatpak.</h2>
+        <p>For a <code>.flatpak</code> bundle:</p>
+        <pre><code>flatpak install --user ./*.flatpak</code></pre>
+        <p>If Ubuntu asks whether to install required runtimes, say yes.</p>
+        <p>To verify in the terminal run:</p>
+        <pre><code>flatpak run io.github.xander_haj.Z3R</code></pre>
+        <p>The Flatpak should be installed in your applications folder now.</p>
+      </section>
+
+      <section class="doc-section" id="add-dat">
+        <p class="section-kicker">3</p>
+        <h2>Add the .dat file.</h2>
+        <p>
+          In Files, navigate to <code>~/.var</code>, then
+          <code>app/io.github.xander_haj.Z3R/data/Z3R</code>.
+          Place <code>zelda3_assets.dat</code> there and modify the INI before launch.
+        </p>
+      </section>
+
+      <section class="doc-section" id="uninstall">
+        <p class="section-kicker">4</p>
+        <h2>Uninstall it before testing a newer build.</h2>
+        <pre><code>flatpak uninstall --user io.github.xander_haj.Z3R</code></pre>
+        <p>Then reinstall the new bundle:</p>
+        <pre><code>flatpak install --user ./*.flatpak</code></pre>
+        <p>If you want a cleaner uninstall including unused runtimes:</p>
+        <pre><code>flatpak uninstall --user --unused</code></pre>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
